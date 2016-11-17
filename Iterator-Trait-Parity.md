@@ -1,11 +1,10 @@
-Here is a copy of the current `Iterator` trait along with some annotations on each of its methods:
+Here is a copy of the current `Iterator` trait along with some annotations on each of its methods.
+
+- `fn size_hint(&self) -> (usize, Option<usize>) { ... }`
+    - N/A, although in the #146, I mentioned that it would be useful to be able to dynamically test if this is an exact vs bounded iterator; and in general it'd be great to be able to dynamically test even more than that --nmatsakis
 
 ```
-pub trait Iterator {
-    type Item;
-    fn next(&mut self) -> Option<Self::Item>;
-
-N/A    fn size_hint(&self) -> (usize, Option<usize>) { ... }
+N/A    
 DONE    fn count(self) -> usize { ... }
 N/A     fn last(self) -> Option<Self::Item> { ... }
 N/A     fn nth(&mut self, n: usize) -> Option<Self::Item> { ... }
