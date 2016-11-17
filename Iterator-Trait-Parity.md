@@ -1,34 +1,25 @@
 Here is a copy of the current `Iterator` trait along with some annotations on each of its methods.
 
-- [ ] `fn size_hint(&self) -> (usize, Option<usize>) { ... }`
+- [x] `fn size_hint(&self) -> (usize, Option<usize>) { ... }`
     - N/A, although in [issue #146](https://github.com/nikomatsakis/rayon/issues/146), I mentioned that it would be useful to be able to dynamically test if this is an exact vs bounded iterator; and in general it'd be great to be able to dynamically test even more than that --nmatsakis
-- [ ] `fn count(self) -> usize { ... }`
-    - DONE
-- [ ] `fn last(self) -> Option<Self::Item> { ... }`
-    - DONE
-- [ ] `fn nth(&mut self, n: usize) -> Option<Self::Item> { ... }`
-    - DONE
-- [ ] `fn chain<U>(self, other: U) -> Chain<Self, U::IntoIter> where U: IntoIterator<Item=Self::Item> { ... }`
-    - DONE
-- [ ] `fn zip<U>(self, other: U) -> Zip<Self, U::IntoIter> where U: IntoIterator { ... }`
-    - DONE
-- [ ] `fn map<B, F>(self, f: F) -> Map<Self, F> where F: FnMut(Self::Item) -> B { ... }`
-    - DONE
-- [ ] `fn filter<P>(self, predicate: P) -> Filter<Self, P> where P: FnMut(&Self::Item) -> bool { ... }`
-    - DONE
-- [ ] `fn filter_map<B, F>(self, f: F) -> FilterMap<Self, F> where F: FnMut(Self::Item) -> Option<B> { ... }`
-    - DONE
-- [ ] `fn enumerate(self) -> Enumerate<Self> { ... }`
-    - DONE
-- [ ] `fn peekable(self) -> Peekable<Self> { ... }`
+- [x] `fn count(self) -> usize { ... }`
+- [x] `fn last(self) -> Option<Self::Item> { ... }`
+- [x] `fn nth(&mut self, n: usize) -> Option<Self::Item> { ... }`
+- [x] `fn chain<U>(self, other: U) -> Chain<Self, U::IntoIter> where U: IntoIterator<Item=Self::Item> { ... }`
+- [x] `fn zip<U>(self, other: U) -> Zip<Self, U::IntoIter> where U: IntoIterator { ... }`
+- [x] `fn map<B, F>(self, f: F) -> Map<Self, F> where F: FnMut(Self::Item) -> B { ... }`
+- [x] `fn filter<P>(self, predicate: P) -> Filter<Self, P> where P: FnMut(&Self::Item) -> bool { ... }`
+- [x] `fn filter_map<B, F>(self, f: F) -> FilterMap<Self, F> where F: FnMut(Self::Item) -> Option<B> { ... }`
+- [x] `fn enumerate(self) -> Enumerate<Self> { ... }`
+- [x] `fn peekable(self) -> Peekable<Self> { ... }`
     - Inherently sequential --nmatsakis
-- [ ] `fn skip_while<P>(self, predicate: P) -> SkipWhile<Self, P> where P: FnMut(&Self::Item) -> bool { ... }`
+- [x] `fn skip_while<P>(self, predicate: P) -> SkipWhile<Self, P> where P: FnMut(&Self::Item) -> bool { ... }`
     - Inherently sequential --nmatsakis
-- [ ] `fn take_while<P>(self, predicate: P) -> TakeWhile<Self, P> where P: FnMut(&Self::Item) -> bool { ... }`
+- [x] `fn take_while<P>(self, predicate: P) -> TakeWhile<Self, P> where P: FnMut(&Self::Item) -> bool { ... }`
     - Inherently sequential --nmatsakis
-- [ ] `fn skip(self, n: usize) -> Skip<Self> { ... }`
+- [x] `fn skip(self, n: usize) -> Skip<Self> { ... }`
     - https://github.com/nikomatsakis/rayon/issues/147
-- [ ] `fn take(self, n: usize) -> Take<Self> { ... }`
+- [x] `fn take(self, n: usize) -> Take<Self> { ... }`
     - https://github.com/nikomatsakis/rayon/issues/147
 - [ ] `fn scan<St, B, F>(self, initial_state: St, f: F) -> Scan<Self, St, F> where F: FnMut(&mut St, Self::Item) -> Option<B> { ... }`
     - this is generally possible (it will be a bit different; more like `reduce`), but it is non-trivial
@@ -40,60 +31,58 @@ Here is a copy of the current `Iterator` trait along with some annotations on ea
     - you can then re-traverse the tree (in parallel) and add this total sum to each element of the vector (in place)
     - that last step can itself drive another consumer, so this can still be a parallel adapter
         - if we are clever, it can even be an *exact* one, though it will require a nice `VecTree` implementation
-- [ ] `fn flat_map<U, F>(self, f: F) -> FlatMap<Self, U, F> where F: FnMut(Self::Item) -> U, U: IntoIterator { ... }`
-    - DONE
-- [ ] `fn fuse(self) -> Fuse<Self> { ... }`
+- [x] `fn flat_map<U, F>(self, f: F) -> FlatMap<Self, U, F> where F: FnMut(Self::Item) -> U, U: IntoIterator { ... }`
+- [x] `fn fuse(self) -> Fuse<Self> { ... }`
     - Meh. I'm not sure how relevant this this. -- nmatsakis
-- [ ] `fn inspect<F>(self, f: F) -> Inspect<Self, F> where F: FnMut(&Self::Item) -> () { ... }`
-    - DONE
-- [ ] `fn by_ref(&mut self) -> &mut Self { ... }`
+- [x] `fn inspect<F>(self, f: F) -> Inspect<Self, F> where F: FnMut(&Self::Item) -> () { ... }`
+- [x] `fn by_ref(&mut self) -> &mut Self { ... }`
     - Meh. Harder for us to support since we rely on taking ownership a lot to make ownership and safety work out, iirc.
-- [ ] `fn collect<B>(self) -> B where B: FromIterator<Self::Item> { ... }`
-    - DONE
+- [x] `fn collect<B>(self) -> B where B: FromIterator<Self::Item> { ... }`
 - [ ] `fn partition<B, F>(self, f: F) -> (B, B) where B: Default + Extend<Self::Item>, F: FnMut(&Self::Item) -> bool { ... }`
     - I've always thought this signature was wrong. Trying to remember why. =)
     - At minimum, it should permit two distinct kinds of collections.
     - Still, it's interesting that the current FromParallelIterator can't support this.
-- [ ] `fn fold<B, F>(self, init: B, f: F) -> B where F: FnMut(B, Self::Item) -> B { ... }`
-    - DONE
-- [ ] `fn all<F>(&mut self, f: F) -> bool where F: FnMut(Self::Item) -> bool { ... }`
-    - DONE
-- [ ] `fn any<F>(&mut self, f: F) -> bool where F: FnMut(Self::Item) -> bool { ... }`
-    - DONE
-- [ ] `fn find<P>(&mut self, predicate: P) -> Option<Self::Item> where P: FnMut(&Self::Item) -> bool { ... }`
-    - We have `find_any`
-    - It'd be nice to have `find_first`
-- [ ] `fn position<P>(&mut self, predicate: P) -> Option<usize> where P: FnMut(Self::Item) -> bool { ... }`
-    - Have `position_any`, it'd be be nice to have `position_first`
-- [ ] `fn rposition<P>(&mut self, predicate: P) -> Option<usize> where P: FnMut(Self::Item) -> bool, Self: ExactSizeIterator + DoubleEndedIterator { ... }`
-    - Have `position_any`, it'd be be nice to have `position_last`
-- [ ] `fn max(self) -> Option<Self::Item> where Self::Item: Ord { ... }`
+- [x] `fn fold<B, F>(self, init: B, f: F) -> B where F: FnMut(B, Self::Item) -> B { ... }`
+- [x] `fn all<F>(&mut self, f: F) -> bool where F: FnMut(Self::Item) -> bool { ... }`
+- [x] `fn any<F>(&mut self, f: F) -> bool where F: FnMut(Self::Item) -> bool { ... }`
+- [x] `fn find<P>(&mut self, predicate: P) -> Option<Self::Item> where P: FnMut(&Self::Item) -> bool { ... }`
+    - https://github.com/nikomatsakis/rayon/issues/151
+- [x] `fn position<P>(&mut self, predicate: P) -> Option<usize> where P: FnMut(Self::Item) -> bool { ... }`
+    - https://github.com/nikomatsakis/rayon/issues/151
+- [x] `fn rposition<P>(&mut self, predicate: P) -> Option<usize> where P: FnMut(Self::Item) -> bool, Self: ExactSizeIterator + DoubleEndedIterator { ... }`
+    - https://github.com/nikomatsakis/rayon/issues/151
+- [x] `fn max(self) -> Option<Self::Item> where Self::Item: Ord { ... }`
     - https://github.com/nikomatsakis/rayon/issues/148
-- [ ] `fn min(self) -> Option<Self::Item> where Self::Item: Ord { ... }`
+- [x] `fn min(self) -> Option<Self::Item> where Self::Item: Ord { ... }`
     - https://github.com/nikomatsakis/rayon/issues/148
-- [ ] `fn max_by_key<B, F>(self, f: F) -> Option<Self::Item> where B: Ord, F: FnMut(&Self::Item) -> B { ... }`
+- [x] `fn max_by_key<B, F>(self, f: F) -> Option<Self::Item> where B: Ord, F: FnMut(&Self::Item) -> B { ... }`
     - https://github.com/nikomatsakis/rayon/issues/148
-- [ ] `fn min_by_key<B, F>(self, f: F) -> Option<Self::Item> where B: Ord, F: FnMut(&Self::Item) -> B { ... }`
+- [x] `fn min_by_key<B, F>(self, f: F) -> Option<Self::Item> where B: Ord, F: FnMut(&Self::Item) -> B { ... }`
     - https://github.com/nikomatsakis/rayon/issues/148
-- [ ] `fn rev(self) -> Rev<Self> where Self: DoubleEndedIterator { ... }`
+- [x] `fn rev(self) -> Rev<Self> where Self: DoubleEndedIterator { ... }`
     - https://github.com/nikomatsakis/rayon/issues/150
 - [ ] `fn unzip<A, B, FromA, FromB>(self) -> (FromA, FromB) where FromA: Default + Extend<A>, FromB: Default + Extend<B>, Self: Iterator<Item=(A, B)> { ... }`
     - like partition, a bit tricky perhaps
-- [ ] `fn cloned<'a, T>(self) -> Cloned<Self> where Self: Iterator<Item=&'a T>, T: 'a + Clone { ... }`
-    - DONE
+- [x] `fn cloned<'a, T>(self) -> Cloned<Self> where Self: Iterator<Item=&'a T>, T: 'a + Clone { ... }`
 - [ ] `fn cycle(self) -> Cycle<Self> where Self: Clone { ... }`
     - This can probably be done for indexed parallel iterator, at least, sort of like chain?
     - Have to think about it =)
-- [ ] `fn sum<S>(self) -> S where S: Sum<Self::Item> { ... }`
-    - DONE
-- [ ] `fn product<P>(self) -> P where P: Product<Self::Item> { ... }`
+- [x] `fn sum<S>(self) -> S where S: Sum<Self::Item> { ... }`
+- [x] `fn product<P>(self) -> P where P: Product<Self::Item> { ... }`
     - https://github.com/nikomatsakis/rayon/issues/149
-- [ ] `fn cmp<I>(self, other: I) -> Ordering where I: IntoIterator<Item=Self::Item>, Self::Item: Ord { ... }`
+- [x] `fn cmp<I>(self, other: I) -> Ordering where I: IntoIterator<Item=Self::Item>, Self::Item: Ord { ... }`
     - https://github.com/nikomatsakis/rayon/issues/152
-- [ ] `fn partial_cmp<I>(self, other: I) -> Option<Ordering> where I: IntoIterator, Self::Item: PartialOrd<I::Item> { ... }`
-- [ ] `fn eq<I>(self, other: I) -> bool where I: IntoIterator, Self::Item: PartialEq<I::Item> { ... }`
-- [ ] `fn ne<I>(self, other: I) -> bool where I: IntoIterator, Self::Item: PartialEq<I::Item> { ... }`
-- [ ] `fn lt<I>(self, other: I) -> bool where I: IntoIterator, Self::Item: PartialOrd<I::Item> { ... }`
-- [ ] `fn le<I>(self, other: I) -> bool where I: IntoIterator, Self::Item: PartialOrd<I::Item> { ... }`
-- [ ] `fn gt<I>(self, other: I) -> bool where I: IntoIterator, Self::Item: PartialOrd<I::Item> { ... }`
-- [ ] `fn ge<I>(self, other: I) -> bool where I: IntoIterator, Self::Item: PartialOrd<I::Item> { ... }`
+- [x] `fn partial_cmp<I>(self, other: I) -> Option<Ordering> where I: IntoIterator, Self::Item: PartialOrd<I::Item> { ... }`
+    - https://github.com/nikomatsakis/rayon/issues/152
+- [x] `fn eq<I>(self, other: I) -> bool where I: IntoIterator, Self::Item: PartialEq<I::Item> { ... }`
+    - https://github.com/nikomatsakis/rayon/issues/152
+- [x] `fn ne<I>(self, other: I) -> bool where I: IntoIterator, Self::Item: PartialEq<I::Item> { ... }`
+    - https://github.com/nikomatsakis/rayon/issues/152
+- [x] `fn lt<I>(self, other: I) -> bool where I: IntoIterator, Self::Item: PartialOrd<I::Item> { ... }`
+    - https://github.com/nikomatsakis/rayon/issues/152
+- [x] `fn le<I>(self, other: I) -> bool where I: IntoIterator, Self::Item: PartialOrd<I::Item> { ... }`
+    - https://github.com/nikomatsakis/rayon/issues/152
+- [x] `fn gt<I>(self, other: I) -> bool where I: IntoIterator, Self::Item: PartialOrd<I::Item> { ... }`
+    - https://github.com/nikomatsakis/rayon/issues/152
+- [x] `fn ge<I>(self, other: I) -> bool where I: IntoIterator, Self::Item: PartialOrd<I::Item> { ... }`
+    - https://github.com/nikomatsakis/rayon/issues/152
