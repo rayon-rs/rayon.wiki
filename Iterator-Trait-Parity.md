@@ -38,10 +38,11 @@ Here is a copy of the current `Iterator` trait along with some annotations on ea
 - [x] `fn by_ref(&mut self) -> &mut Self { ... }`
     - Meh. Harder for us to support since we rely on taking ownership a lot to make ownership and safety work out, iirc.
 - [x] `fn collect<B>(self) -> B where B: FromIterator<Self::Item> { ... }`
-- [ ] `fn partition<B, F>(self, f: F) -> (B, B) where B: Default + Extend<Self::Item>, F: FnMut(&Self::Item) -> bool { ... }`
+- [x] `fn partition<B, F>(self, f: F) -> (B, B) where B: Default + Extend<Self::Item>, F: FnMut(&Self::Item) -> bool { ... }`
     - I've always thought this signature was wrong. Trying to remember why. =)
     - At minimum, it should permit two distinct kinds of collections.
-    - Still, it's interesting that the current FromParallelIterator can't support this.
+    - ~~Still, it's interesting that the current FromParallelIterator can't support this.~~
+    - https://github.com/nikomatsakis/rayon/pull/326
 - [x] `fn fold<B, F>(self, init: B, f: F) -> B where F: FnMut(B, Self::Item) -> B { ... }`
 - [x] `fn all<F>(&mut self, f: F) -> bool where F: FnMut(Self::Item) -> bool { ... }`
 - [x] `fn any<F>(&mut self, f: F) -> bool where F: FnMut(Self::Item) -> bool { ... }`
@@ -61,8 +62,9 @@ Here is a copy of the current `Iterator` trait along with some annotations on ea
     - https://github.com/nikomatsakis/rayon/issues/148
 - [x] `fn rev(self) -> Rev<Self> where Self: DoubleEndedIterator { ... }`
     - https://github.com/nikomatsakis/rayon/issues/150
-- [ ] `fn unzip<A, B, FromA, FromB>(self) -> (FromA, FromB) where FromA: Default + Extend<A>, FromB: Default + Extend<B>, Self: Iterator<Item=(A, B)> { ... }`
+- [x] `fn unzip<A, B, FromA, FromB>(self) -> (FromA, FromB) where FromA: Default + Extend<A>, FromB: Default + Extend<B>, Self: Iterator<Item=(A, B)> { ... }`
     - like partition, a bit tricky perhaps
+    - https://github.com/nikomatsakis/rayon/pull/326
 - [x] `fn cloned<'a, T>(self) -> Cloned<Self> where Self: Iterator<Item=&'a T>, T: 'a + Clone { ... }`
 - [ ] `fn cycle(self) -> Cycle<Self> where Self: Clone { ... }`
     - This can probably be done for indexed parallel iterator, at least, sort of like chain?
