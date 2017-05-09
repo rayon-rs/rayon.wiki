@@ -26,7 +26,6 @@ List of methods taken from [Itertools trait 0.6](https://docs.rs/itertools/0.6.0
 - [ ] `unique_by`
 - [ ] `peeking_take_while`
 - [ ] `take_while_ref`
-- [x] `while_some`
 - [ ] `tuple_combinations`
 - [ ] `combinations`
 - [ ] `pad_using`
@@ -36,8 +35,8 @@ List of methods taken from [Itertools trait 0.6](https://docs.rs/itertools/0.6.0
 - [ ] `find_position`
 - [ ] `dropping`
 - [ ] `dropping_back`
-- [x] `foreach`
 - [ ] `collect_vec` -- meh (nmatsakis)
+  - (cuviper) I do use this sometimes to be lazier about type ascription.  Plus, it pairs decently with `collect_into` that also targets `Vec`.
 - [ ] `set_from`
 - [ ] `join`
 - [ ] `format`
@@ -48,9 +47,14 @@ List of methods taken from [Itertools trait 0.6](https://docs.rs/itertools/0.6.0
 - [ ] `fold_while`
 - [ ] `sorted`
 - [ ] `sorted_by`
-- [ ] `partition_map`
 - [ ] `minmax`
 - [ ] `minmax_by_key`
 - [ ] `minmax_by`
+
+### Done
+
+- [x] `foreach` -- #23 added `for_each`
+- [x] `while_some` -- #315 with unordered semantics
+- [x] `partition_map` -- #326
 
 ### Inapplicable in Rayon
