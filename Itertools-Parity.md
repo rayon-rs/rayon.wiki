@@ -53,8 +53,8 @@ List of methods taken from [Itertools trait 0.6](https://docs.rs/itertools/0.6.0
 
 ### Done
 
-- [x] `foreach` -- #23 added `for_each`
-- [x] `while_some` -- #315 with unordered semantics
-- [x] `partition_map` -- #326
+- [x] `foreach` -- [#23](https://github.com/nikomatsakis/rayon/pull/23) added `for_each`
+- [x] `while_some` -- [#315](https://github.com/nikomatsakis/rayon/pull/315) with unordered semantics
+- [x] `partition_map` -- [#326](https://github.com/nikomatsakis/rayon/pull/326)
 
 ### Inapplicable in Rayon
