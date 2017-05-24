@@ -2,6 +2,10 @@ Benchmarking Rayon is very much a "work in progress". It is hard to estimate the
 
 With that said, this page exists to try and document some of the benchmarks and tooling considerations we **do** have.
 
+### Document your setup
+
+It may seem obvious, but the first thing when reporting any results is to document your setup. What OS are you running? How many cores do you have? And so forth. It's hard to do a thorough job -- even bash environment variables can affect performance -- but it's important to have at least a basic picture.
+
 ### Testing rayon-demo
 
 The most basic thing to run is rayon-demo. I often use the [cargo-chrono](https://crates.io/crates/cargo-chrono) tool to test the impact of multiple commits. The tool allows you to do multiple runs and compute the median, which helps to eliminate the impact of noise. The following is a standard command line of mine. You have to change the XXX as appropriate to name the PR and the branch you are testing:
