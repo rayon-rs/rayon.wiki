@@ -2,11 +2,11 @@ List of methods taken from [Itertools trait 0.6](https://docs.rs/itertools/0.6.0
 
 ### Uncategorized
 
-- [ ] `fn interleave`
-- [ ] `fn interleave_shortest`
-- [ ] `fn intersperse`
-- [ ] `zip_longest`
-- [ ] `zip_eq`
+- [x] `fn interleave` - https://github.com/nikomatsakis/rayon/issues/384
+- [x] `fn interleave_shortest` - https://github.com/nikomatsakis/rayon/issues/384
+- [ ] `fn intersperse` - https://github.com/nikomatsakis/rayon/issues/385
+- [ ] `zip_longest` - https://github.com/nikomatsakis/rayon/issues/386
+- [ ] `zip_eq` -https://github.com/nikomatsakis/rayon/issues/386
 - [ ] `batching`
 - [ ] `group_by`
 - [ ] `chunks`
@@ -29,7 +29,7 @@ List of methods taken from [Itertools trait 0.6](https://docs.rs/itertools/0.6.0
 - [ ] `tuple_combinations`
 - [ ] `combinations`
 - [ ] `pad_using`
-- [ ] `flatten`
+- [x] `flatten` -- https://github.com/nikomatsakis/rayon/issues/383
 - [ ] `with_position`
 - [ ] `next_tuple`
 - [ ] `find_position`
