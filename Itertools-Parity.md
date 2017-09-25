@@ -52,7 +52,7 @@ List of methods taken from [Itertools trait 0.6](https://docs.rs/itertools/0.6.0
 ### Opened issues
 
 - [x] `fn interleave` - https://github.com/nikomatsakis/rayon/issues/384
-- [ ] `fn interleave_shortest` - https://github.com/nikomatsakis/rayon/issues/384
+- [x] `fn interleave_shortest` - https://github.com/nikomatsakis/rayon/issues/384
 - [ ] `fn intersperse` - https://github.com/nikomatsakis/rayon/issues/385
 - [ ] ~~`zip_longest` - https://github.com/nikomatsakis/rayon/issues/386~~
 - [x] `zip_eq` -https://github.com/nikomatsakis/rayon/issues/386
