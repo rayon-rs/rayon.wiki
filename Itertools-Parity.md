@@ -57,6 +57,7 @@ List of methods taken from [Itertools trait 0.6](https://docs.rs/itertools/0.6.0
 - [ ] ~~`zip_longest` - https://github.com/nikomatsakis/rayon/issues/386~~
 - [x] `zip_eq` -https://github.com/nikomatsakis/rayon/issues/386
 - [x] `flatten` -- https://github.com/nikomatsakis/rayon/issues/383
+- [ ] `update` -- https://github.com/rayon-rs/rayon/issues/487
 
 ### Maybe for some suitable base
 
