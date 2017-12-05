@@ -38,7 +38,6 @@ List of methods taken from [Itertools trait 0.6](https://docs.rs/itertools/0.6.0
 - [ ] `format_with`
 - [ ] `fold_results`
 - [ ] `fold_options`
-- [ ] `fold1`
 - [ ] `fold_while`
 - [ ] `sorted`
 - [ ] `sorted_by`
@@ -48,6 +47,7 @@ List of methods taken from [Itertools trait 0.6](https://docs.rs/itertools/0.6.0
 - [x] `foreach` -- [#23](https://github.com/nikomatsakis/rayon/pull/23) added `for_each`
 - [x] `while_some` -- [#315](https://github.com/nikomatsakis/rayon/pull/315) with unordered semantics
 - [x] `partition_map` -- [#326](https://github.com/nikomatsakis/rayon/pull/326)
+- [x] `fold1` -- same functionality as `reduce_with`
 
 ### Opened issues
 
