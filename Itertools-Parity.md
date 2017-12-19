@@ -48,16 +48,17 @@ List of methods taken from [Itertools trait 0.6](https://docs.rs/itertools/0.6.0
 - [x] `while_some` -- [#315](https://github.com/nikomatsakis/rayon/pull/315) with unordered semantics
 - [x] `partition_map` -- [#326](https://github.com/nikomatsakis/rayon/pull/326)
 - [x] `fold1` -- same functionality as `reduce_with`
-
-### Opened issues
-
 - [x] `fn interleave` - https://github.com/nikomatsakis/rayon/issues/384
 - [x] `fn interleave_shortest` - https://github.com/nikomatsakis/rayon/issues/384
 - [x] `fn intersperse` - https://github.com/nikomatsakis/rayon/issues/385
 - [ ] ~~`zip_longest` - https://github.com/nikomatsakis/rayon/issues/386~~
 - [x] `zip_eq` -https://github.com/nikomatsakis/rayon/issues/386
 - [x] `flatten` -- https://github.com/nikomatsakis/rayon/issues/383
-- [ ] `update` -- https://github.com/rayon-rs/rayon/issues/487
+- [x] `update` -- https://github.com/rayon-rs/rayon/issues/487
+
+### Opened issues
+
+(none)
 
 ### Maybe for some suitable base
 
