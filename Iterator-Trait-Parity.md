@@ -5,6 +5,8 @@ Here is a copy of the current `Iterator` trait along with some annotations on ea
 - [x] `fn count(self) -> usize { ... }`
 - [x] `fn last(self) -> Option<Self::Item> { ... }`
 - [x] `fn nth(&mut self, n: usize) -> Option<Self::Item> { ... }`
+- [ ] `fn step_by(self, step: usize) -> StepBy<Self> { ... }`
+    - https://github.com/rayon-rs/rayon/issues/494
 - [x] `fn chain<U>(self, other: U) -> Chain<Self, U::IntoIter> where U: IntoIterator<Item=Self::Item> { ... }`
 - [x] `fn zip<U>(self, other: U) -> Zip<Self, U::IntoIter> where U: IntoIterator { ... }`
 - [x] `fn map<B, F>(self, f: F) -> Map<Self, F> where F: FnMut(Self::Item) -> B { ... }`
