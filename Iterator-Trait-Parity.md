@@ -68,6 +68,7 @@ Here is a copy of the current `Iterator` trait along with some annotations on ea
     - https://github.com/nikomatsakis/rayon/pull/326
 - [x] `fn cloned<'a, T>(self) -> Cloned<Self> where Self: Iterator<Item=&'a T>, T: 'a + Clone { ... }`
 - [ ] `fn cycle(self) -> Cycle<Self> where Self: Clone { ... }`
+    - https://github.com/rayon-rs/rayon/issues/330
     - This can probably be done for indexed parallel iterator, at least, sort of like chain?
     - Have to think about it =)
 - [x] `fn sum<S>(self) -> S where S: Sum<Self::Item> { ... }`
