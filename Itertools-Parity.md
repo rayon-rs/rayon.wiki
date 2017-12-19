@@ -20,6 +20,7 @@ List of methods taken from [Itertools trait 0.6](https://docs.rs/itertools/0.6.0
 - [ ] `group_by`
 - [ ] `merge`
 - [ ] `merge_by`
+- [ ] `merge_join_by`
 - [ ] `kmerge`
 - [ ] `kmerge_by`
 - [ ] `coalesce`
