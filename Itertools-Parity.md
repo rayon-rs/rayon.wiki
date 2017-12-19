@@ -7,6 +7,7 @@ List of methods taken from [Itertools trait 0.6](https://docs.rs/itertools/0.6.0
 - [ ] `tuples`
 - [ ] `map_results`
 - [ ] `with_position`
+- [ ] `positions`
 - [ ] `pad_using`
 - [ ] `minmax`
 - [ ] `minmax_by_key`
