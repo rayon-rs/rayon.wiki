@@ -22,6 +22,7 @@ Here is a copy of the current `Iterator` trait along with some annotations on ea
 - [x] `fn take(self, n: usize) -> Take<Self> { ... }`
     - https://github.com/nikomatsakis/rayon/issues/147
 - [ ] `fn scan<St, B, F>(self, initial_state: St, f: F) -> Scan<Self, St, F> where F: FnMut(&mut St, Self::Item) -> Option<B> { ... }`
+    - https://github.com/rayon-rs/rayon/issues/329
     - this is generally possible (it will be a bit different; more like `reduce`), but it is non-trivial
     - it requires >1 pass and hence produces an intermediate collection
     - basically you would do a parallel fold operation, performing a sequential scan for each segment
