@@ -47,6 +47,8 @@ Here is a copy of the current `Iterator` trait along with some annotations on ea
     - At minimum, it should permit two distinct kinds of collections.
     - ~~Still, it's interesting that the current FromParallelIterator can't support this.~~
     - https://github.com/nikomatsakis/rayon/pull/326
+- [ ] `fn try_fold<B, F, R>(&mut self, init: B, f: F) -> R where F: FnMut(B, Self::Item) -> R, R: Try<Ok = B> { ... }`
+    - https://github.com/rayon-rs/rayon/issues/495
 - [x] `fn fold<B, F>(self, init: B, f: F) -> B where F: FnMut(B, Self::Item) -> B { ... }`
 - [x] `fn all<F>(&mut self, f: F) -> bool where F: FnMut(Self::Item) -> bool { ... }`
 - [x] `fn any<F>(&mut self, f: F) -> bool where F: FnMut(Self::Item) -> bool { ... }`
