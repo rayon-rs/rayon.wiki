@@ -10,6 +10,7 @@ Here is a copy of the current `Iterator` trait along with some annotations on ea
 - [x] `fn chain<U>(self, other: U) -> Chain<Self, U::IntoIter> where U: IntoIterator<Item=Self::Item> { ... }`
 - [x] `fn zip<U>(self, other: U) -> Zip<Self, U::IntoIter> where U: IntoIterator { ... }`
 - [x] `fn map<B, F>(self, f: F) -> Map<Self, F> where F: FnMut(Self::Item) -> B { ... }`
+- [x] `fn for_each<F>(self, f: F) where F: FnMut(Self::Item) -> () { ... }`
 - [x] `fn filter<P>(self, predicate: P) -> Filter<Self, P> where P: FnMut(&Self::Item) -> bool { ... }`
 - [x] `fn filter_map<B, F>(self, f: F) -> FilterMap<Self, F> where F: FnMut(Self::Item) -> Option<B> { ... }`
 - [x] `fn enumerate(self) -> Enumerate<Self> { ... }`
