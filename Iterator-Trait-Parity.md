@@ -62,8 +62,12 @@ Here is a copy of the current `Iterator` trait along with some annotations on ea
     - https://github.com/nikomatsakis/rayon/issues/148
 - [x] `fn max_by_key<B, F>(self, f: F) -> Option<Self::Item> where B: Ord, F: FnMut(&Self::Item) -> B { ... }`
     - https://github.com/nikomatsakis/rayon/issues/148
+- [x] `fn max_by<F>(self, compare: F) -> Option<Self::Item> where F: FnMut(&Self::Item, &Self::Item) -> Ordering { ... }`
+     https://github.com/rayon-rs/rayon/pull/306
 - [x] `fn min_by_key<B, F>(self, f: F) -> Option<Self::Item> where B: Ord, F: FnMut(&Self::Item) -> B { ... }`
     - https://github.com/nikomatsakis/rayon/issues/148
+- [x] `fn min_by<F>(self, compare: F) -> Option<Self::Item> where F: FnMut(&Self::Item, &Self::Item) -> Ordering { ... }`
+     https://github.com/rayon-rs/rayon/pull/306
 - [x] `fn rev(self) -> Rev<Self> where Self: DoubleEndedIterator { ... }`
     - https://github.com/nikomatsakis/rayon/issues/150
 - [x] `fn unzip<A, B, FromA, FromB>(self) -> (FromA, FromB) where FromA: Default + Extend<A>, FromB: Default + Extend<B>, Self: Iterator<Item=(A, B)> { ... }`
