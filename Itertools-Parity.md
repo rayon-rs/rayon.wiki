@@ -36,6 +36,7 @@ List of methods taken from [Itertools trait 0.7.4](https://docs.rs/itertools/0.7
 - [ ] `all_equal`
 - [ ] `dropping`
 - [ ] `dropping_back`
+- [ ] `concat`
 - [ ] `set_from`
 - [ ] `join`
 - [ ] `format`
