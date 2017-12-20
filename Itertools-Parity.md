@@ -1,4 +1,4 @@
-List of methods taken from [Itertools trait 0.6](https://docs.rs/itertools/0.6.0/itertools/trait.Itertools.html). For each method, leave some notes about how it might be done or if it makes any sense at all. Eventually these should move to proper issues, in which case it can be checked with a link to the issue instead. If you think a method makes no sense in parallel, move it to the bottom category ("inapplicable in Rayon").
+List of methods taken from [Itertools trait 0.7.4](https://docs.rs/itertools/0.7.4/itertools/trait.Itertools.html). For each method, leave some notes about how it might be done or if it makes any sense at all. Eventually these should move to proper issues, in which case it can be checked with a link to the issue instead. If you think a method makes no sense in parallel, move it to the bottom category ("inapplicable in Rayon").
 
 ### Probably applicable but did not yet open issues
 
@@ -33,6 +33,7 @@ List of methods taken from [Itertools trait 0.6](https://docs.rs/itertools/0.6.0
 - [ ] `combinations`
 - [ ] `collect_tuple`
 - [ ] `find_position`
+- [ ] `all_equal`
 - [ ] `dropping`
 - [ ] `dropping_back`
 - [ ] `set_from`
