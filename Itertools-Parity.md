@@ -31,6 +31,7 @@ List of methods taken from [Itertools trait 0.6](https://docs.rs/itertools/0.6.0
 - [ ] `take_while_ref`
 - [ ] `tuple_combinations`
 - [ ] `combinations`
+- [ ] `collect_tuple`
 - [ ] `find_position`
 - [ ] `dropping`
 - [ ] `dropping_back`
